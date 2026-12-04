@@ -1,21 +1,15 @@
-# Lingua Pipeline Engine
+# Log Processing & Alerting Pipeline
 
-A lightweight, rule-based text processing and compilation pipeline engineered in Java. This system executes morphological analysis, token pattern matching, and structural grammar shifts on raw data streams.
+A lightweight Java CLI tool that parses server log files, tracks error rates and API latencies, groups duplicate error alerts, and exports incident reports.
 
-## 🛠️ Architectural Pipeline Stages
+## Features
+* **Structured Log Parsing:** Categorizes `INFO`, `WARN`, and `ERROR` entries cleanly without false positives from message text.
+* **Latency Extraction:** Automatically parses response times (e.g., `45ms`) to report average and peak latency.
+* **Duplicate Error Grouping & Threshold Alerts:** Groups repeated errors using a `HashMap` to reduce noise and triggers a threshold warning when the error rate exceeds 20%.
+* **Interactive Filtering & Report Export:** Filter logs by severity level in the terminal or export a summary report to `alerts_report.txt`.
 
-1. **Tokenization Array:** Sanitizes and maps raw incoming text data arrays into isolated processing payloads.
-2. **Context-Driven Grammatical Inversion:** Scans neighboring data streams to dynamically flip structured configurations (e.g., swapping Adjective + Noun patterns dynamically).
-3. **Morphological Agreement Manager:** Leverages deep conditional tracking to enforce context rules (like structural gender alignments) backward onto prior payload modifiers.
-4. **Buffered File I/O Streaming:** Eliminates hardcoded dictionary states by dynamically parsing configuration files from stream inputs.
+## How to Run
 
-## 🏎️ Execution Setup
-Compile your source files:
+Compile the source files:
 ```bash
 javac *.java
-```
-
-Initialize the interactive execution engine:
-```bash
-java Main
-```
